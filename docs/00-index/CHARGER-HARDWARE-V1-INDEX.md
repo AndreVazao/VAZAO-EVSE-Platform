@@ -63,6 +63,7 @@ This document set defines the first hardware baseline of the VAZÃO EVSE charger
 - [M1.38 — Official Manual Source Verification](../03-engineering/CHARGER-HARDWARE-V1-M1-38-OFFICIAL-MANUAL-SOURCE-VERIFICATION.md) — exact SEC-1000 manual filename and manufacturer-published checksum identified; local binary verification and Rev 06/Version 09 discrepancy remain OPEN.
 - [M1.39 — Modular Auxiliary Distribution Architecture Review](../03-engineering/CHARGER-HARDWARE-V1-M1-39-MODULAR-AUXILIARY-DISTRIBUTION-ARCHITECTURE-REVIEW.md) — central, per-cell and hybrid auxiliary-domain alternatives documented; no PSU, rail or topology selected.
 - [M1.40 — Output Cell Load Allocation and Fault-Containment Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-40-OUTPUT-CELL-LOAD-ALLOCATION-AND-FAULT-CONTAINMENT-MATRIX.md) — AUX-01–AUX-16 mapped across Single/Dual/Quad/MultiStation; physical allocation remains OPEN and controller supply-range discrepancy is an explicit AP-01 hold point.
+- [M1.41 — Controller Document Evidence Closure](../03-engineering/CHARGER-HARDWARE-V1-M1-41-CONTROLLER-DOCUMENT-EVIDENCE-CLOSURE.md) — official catalog/download listing rechecked; manual binary, local SHA-256, internal revision/applicability and supply discrepancy remain OPEN; no rail selected.
 
 ## Safety status
 
