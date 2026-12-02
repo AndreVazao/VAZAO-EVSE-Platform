@@ -1,7 +1,7 @@
 # VAZÃO EVSE — Charger Hardware V1
 
 **Status:** DRAFT / ENGINEERING BASELINE  
-**Active work branch:** `work/charger-hardware-m1-44-variant-feature-allocation`
+**Active work branch:** `work/charger-hardware-m1-45-requirements-traceability`
 **Branch:** `feat/charger-hardware-v1`  
 **Scope:** AC EVSE modular, starting with single-output 22 kW Type 2 and designed for reuse in dual/quad/wallbox variants.
 
@@ -63,6 +63,7 @@ This document set defines the first hardware baseline of the VAZÃO EVSE charger
 - [M1.38 — Official Manual Source Verification](../03-engineering/CHARGER-HARDWARE-V1-M1-38-OFFICIAL-MANUAL-SOURCE-VERIFICATION.md) — exact SEC-1000 manual filename and manufacturer-published checksum identified; local binary verification and Rev 06/Version 09 discrepancy remain OPEN.
 - [M1.39 — Modular Auxiliary Distribution Architecture Review](../03-engineering/CHARGER-HARDWARE-V1-M1-39-MODULAR-AUXILIARY-DISTRIBUTION-ARCHITECTURE-REVIEW.md) — central, per-cell and hybrid auxiliary-domain alternatives documented; no PSU, rail or topology selected.
 - [M1.40 — Output Cell Load Allocation and Fault-Containment Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-40-OUTPUT-CELL-LOAD-ALLOCATION-AND-FAULT-CONTAINMENT-MATRIX.md) — AUX-01–AUX-16 mapped across Single/Dual/Quad/MultiStation; physical allocation remains OPEN and controller supply-range discrepancy is an explicit AP-01 hold point.
+- [M1.45 — Requirements Traceability and Configuration Gaps](../03-engineering/CHARGER-HARDWARE-V1-M1-45-REQUIREMENTS-TRACEABILITY-AND-CONFIGURATION-GAPS.md) — maps FR-01…FR-06 and existing NFRs to M1.44 variants; proposes review-only requirement aliases, priority gaps and verification seeds; no requirements baseline or electrical design changed.
 - [M1.44 — Variant Feature Allocation and Configuration Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-44-VARIANT-FEATURE-ALLOCATION.md) — proposed base/cell/shared/optional/site allocation for Wallbox, Single, Dual, Quad and MultiStation; approval remains open.
 - [M1.43 — Peripheral Interface Modularity and Fault-Domain Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-43-PERIPHERAL-INTERFACE-MODULARITY.md) — functional interface classes, module dependency rules, fault containment and reuse across charger variants; no electrical ratings or component selection.
 - [M1.42 — SEC-1000 Connecting Instructions Review](../03-engineering/CHARGER-HARDWARE-V1-M1-42-SEC1000-CONNECTING-INSTRUCTIONS-REVIEW.md) — dedicated SEC-1000 installation-document source identified; binary custody and AP-01 remain OPEN.
