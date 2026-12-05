@@ -1,7 +1,7 @@
 # VAZÃO EVSE — Charger Hardware V1
 
 **Status:** DRAFT / ENGINEERING BASELINE  
-**Active work branch:** `work/charger-hardware-m1-48-evidence-closure-plan`
+**Active work branch:** `work/charger-hardware-m1-49-sec1000-manual-source-reconciliation`
 **Branch:** `feat/charger-hardware-v1`  
 **Scope:** AC EVSE modular, starting with single-output 22 kW Type 2 and designed for reuse in dual/quad/wallbox variants.
 
@@ -63,6 +63,7 @@ This document set defines the first hardware baseline of the VAZÃO EVSE charger
 - [M1.38 — Official Manual Source Verification](../03-engineering/CHARGER-HARDWARE-V1-M1-38-OFFICIAL-MANUAL-SOURCE-VERIFICATION.md) — exact SEC-1000 manual filename and manufacturer-published checksum identified; local binary verification and Rev 06/Version 09 discrepancy remain OPEN.
 - [M1.39 — Modular Auxiliary Distribution Architecture Review](../03-engineering/CHARGER-HARDWARE-V1-M1-39-MODULAR-AUXILIARY-DISTRIBUTION-ARCHITECTURE-REVIEW.md) — central, per-cell and hybrid auxiliary-domain alternatives documented; no PSU, rail or topology selected.
 - [M1.40 — Output Cell Load Allocation and Fault-Containment Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-40-OUTPUT-CELL-LOAD-ALLOCATION-AND-FAULT-CONTAINMENT-MATRIX.md) — AUX-01–AUX-16 mapped across Single/Dual/Quad/MultiStation; physical allocation remains OPEN and controller supply-range discrepancy is an explicit AP-01 hold point.
+- [M1.49 — SEC-1000 Manual Source Reconciliation](../03-engineering/CHARGER-HARDWARE-V1-M1-49-SEC1000-MANUAL-SOURCE-RECONCILIATION.md) — rechecks the live official regional listing and records the newly exposed c09 filename/digest versus the earlier Version 09 record; binary custody, local SHA-256 and revision applicability remain OPEN.
 - [M1.48 — Prioritized Module Evidence-Closure Plan](../03-engineering/CHARGER-HARDWARE-V1-M1-48-PRIORITIZED-MODULE-EVIDENCE-CLOSURE-PLAN.md) — prioritizes controlled evidence closure for the named SEC-1000 and EM-CP-PP-ETH candidates; binary custody, revision/applicability and compatibility approval remain OPEN.
 - [M1.47 — Variant and Module Compatibility Catalogue Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-47-VARIANT-AND-MODULE-COMPATIBILITY-CATALOGUE-CONTRACT.md) — proposed catalogue schema, evidence classes, conservative compatibility outcomes, variant/output-cell scope, rule lifecycle and verification scenarios; no module compatibility approvals created.
 - [M1.46 — Configuration Identity and Module Inventory Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-46-CONFIGURATION-IDENTITY-AND-MODULE-INVENTORY-CONTRACT.md) — proposed logical identities for charger/output/module instances, configuration snapshots, firmware and module inventory, lifecycle/audit history, compatibility outcomes and verification scenarios; approval and implementation remain OPEN.
