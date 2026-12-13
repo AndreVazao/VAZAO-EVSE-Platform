@@ -192,7 +192,7 @@ A injeção de falhas deve ser controlada pela cadeia de segurança e nunca depe
 
 Arquitetura inicial:
 - carga escalonada para testes funcionais;
-- possibilidade de carga eletrónica controlada para PRO;
+- possibilidade de carga eletrónica controlada para Service;
 - monitorização térmica;
 - ventilação forçada;
 - corte independente por sobretemperatura.
@@ -257,7 +257,7 @@ A separação permite:
 - manutenção simples;
 - substituição de módulos;
 - calibração independente;
-- reutilização entre Mini, PRO e Factory;
+- reutilização entre Field, Service e Factory;
 - evolução da eletrónica sem redesenhar toda a máquina.
 
 ## 9. Proteções — estado atual
