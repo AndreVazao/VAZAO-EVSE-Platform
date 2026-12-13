@@ -52,8 +52,8 @@ V1 target:
 
 Initial recommendation:
 
-- industrial Mini-PC preferred for PRO/Factory;
-- Raspberry Pi-class computer remains viable for Mini/prototype;
+- industrial Mini-PC preferred for Service/Factory;
+- Raspberry Pi-class computer remains viable for Field/prototype;
 - Linux-based application stack;
 - Ethernet;
 - USB;

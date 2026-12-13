@@ -2,9 +2,10 @@
 
 **Project:** VAZAO EVSE Platform  
 **Product:** VAZAO EVSE TestStation  
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Engineering Baseline / Draft for Review  
-**Date:** 2026-08-11
+**Date:** 2026-08-11  
+**Revision 0.2 (2026-12-13):** Product-family taxonomy closed as Field / Service / Factory (chargers: Single / Dual / Quad). The former Mini/PRO names are superseded and must not be used; Mini is not automatically Field and PRO is not automatically Service, nor does the former PRO absorb Factory.
 
 ---
 
@@ -20,44 +21,44 @@ The product must evolve from an internal engineering tool into a commercial plat
 
 ## 2. Product Family
 
-### 2.1 TestStation Mini
+### 2.1 TestStation Field
 
 Target use:
 
 - installation;
 - commissioning;
-- field service;
+- field testing of equipment by a technician;
+- first-line fault screening;
 - maintenance;
 - rapid functional verification.
 
-The Mini shall prioritize portability, simplicity and fast test execution.
+Field is the light, manual field unit. Its scope is multibrand. It shall prioritize portability, simplicity and fast test execution.
 
-### 2.2 TestStation PRO
+### 2.2 TestStation Service
 
 Target use:
 
-- R&D;
-- engineering;
-- firmware development;
-- hardware validation;
-- failure analysis;
-- long-duration testing;
-- calibration and laboratory work.
+- installation by a technician;
+- validation of faulty equipment, both VAZAO and third-party;
+- deep multibrand diagnostics;
+- failure analysis and evidence-led repair guidance;
+- long-duration testing where the mission requires it.
 
-The PRO shall provide the complete first-generation AC instrumentation and diagnostic capability.
+Service is the robust portable unit. It shall provide the complete first-generation AC instrumentation and diagnostic capability needed for deep service diagnostics.
 
 ### 2.3 TestStation Factory
 
 Target use:
 
-- production lines;
+- engineering, development, calibration and validation of VAZAO-designed chargers;
+- production lines and building VAZAO chargers;
 - end-of-line testing;
 - automated QA;
 - traceability;
 - batch validation;
 - integration with manufacturing systems.
 
-The Factory shall support automation and high repeatability and shall be architecturally compatible with the PRO test definitions.
+Factory is dedicated exclusively to VAZAO products. It shall support automation and high repeatability and shall be architecturally compatible with the shared test definitions where justified.
 
 ---
 

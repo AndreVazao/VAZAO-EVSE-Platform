@@ -87,7 +87,7 @@ No direct galvanic connection between POWER-HV and SELV/COMMS is permitted unles
 | TB8 | CAN-FD | COMMS | final shield/reference TBD |
 | TB9 | service/diagnostics | SELV/COMMS | keyed |
 
-Terminal numbering should remain stable across Mini/PRO/Factory variants where practical.
+Terminal numbering should remain stable across Field/Service/Factory variants where practical.
 
 ## 6. Main isolation and input protection
 

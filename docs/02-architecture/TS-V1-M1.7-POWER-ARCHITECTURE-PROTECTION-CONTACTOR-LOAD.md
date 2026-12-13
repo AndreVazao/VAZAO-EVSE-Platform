@@ -30,7 +30,7 @@ No protective-device rating, breaking capacity, conductor section, or final cont
 | Control supply | 24 VDC SELV/PELV architecture |
 | Safety | Hardwired emergency/safety chain |
 | Communications | CAN-FD + service interfaces |
-| Product variants | Mini / PRO / Factory |
+| Product variants | Field / Service / Factory |
 
 The nominal 400/230 V, 32 A/phase envelope is a design envelope, not an assumption that every installation can safely supply 22 kW. Final design must account for supply capacity, prospective short-circuit current, conductor length/section, installation method, ambient/grouping derating, voltage drop, earth-fault loop characteristics, selectivity, interrupt rating and PE arrangement.
 
@@ -578,12 +578,12 @@ Any critical safety fault shall prevent progression to an energised state.
 
 ---
 
-## 26. Mini / PRO / Factory implementation
+## 26. Field / Service / Factory implementation
 
-### Mini
+### Field
 Priorities: service, installation validation, lower continuous load duty, essential measurement, CP/PP and reports.
 
-### PRO
+### Service
 Adds full three-phase measurement, programmable load, advanced fault simulation, extended diagnostics, long-duration tests and service interfaces.
 
 ### Factory

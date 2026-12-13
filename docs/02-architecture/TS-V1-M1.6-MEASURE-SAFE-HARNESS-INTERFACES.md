@@ -549,16 +549,16 @@ Objetivos:
 - chicote identificado;
 - calibração associada ao módulo quando aplicável.
 
-## 23. Interface Mini / PRO / Factory
+## 23. Interface Field / Service / Factory
 
 A mesma filosofia de conectores deve ser preservada nas três versões.
 
-**Mini**
+**Field**
 - menos canais;
 - menor potência;
 - diagnóstico essencial.
 
-**PRO**
+**Service**
 - canais completos;
 - waveform;
 - fault injection;

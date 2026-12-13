@@ -8,7 +8,7 @@
 
 ## 1. Objective
 
-Define the first implementable system architecture for the VAZAO EVSE TestStation AC platform while preserving modularity for Mini, PRO and Factory variants and future CCS/DC expansion.
+Define the first implementable system architecture for the VAZAO EVSE TestStation AC platform while preserving modularity for Field, Service and Factory variants and future CCS/DC expansion.
 
 This document defines architecture, interfaces and safety boundaries. It does not yet freeze individual component part numbers.
 
@@ -210,7 +210,7 @@ Programmable and dynamic, but substantially more complex in power electronics, c
 
 ### Option C — Hybrid Load
 
-Combination of staged resistive power and controlled electronic stages. This is a strong candidate for PRO/Factory if cost and thermal analysis support it.
+Combination of staged resistive power and controlled electronic stages. This is a strong candidate for Service/Factory if cost and thermal analysis support it.
 
 No option is frozen yet.
 
@@ -294,9 +294,9 @@ The service interface shall expose module health, firmware version, hardware rev
 
 Factory uses the same core architecture and TestPack model. Possible additions include barcode/QR scanner, automatic serial-number capture, PLC/MES interface, fixture interlock, production result API, automatic report upload and station-to-station calibration management.
 
-## 20. Mini Variant
+## 20. Field Variant
 
-Mini is a reduced implementation of the same architecture rather than a separate software platform. Possible reductions include fewer instrumentation channels, smaller load capability, reduced display and fewer advanced hardware modules. TestPack and diagnostic concepts remain compatible.
+Field is a reduced implementation of the same architecture rather than a separate software platform. Possible reductions include fewer instrumentation channels, smaller load capability, reduced display and fewer advanced hardware modules. TestPack and diagnostic concepts remain compatible.
 
 ## 21. CCS/DC Expansion
 

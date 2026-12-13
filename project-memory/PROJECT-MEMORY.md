@@ -24,9 +24,9 @@ O ecossistema integra o desenvolvimento dos carregadores com uma plataforma de e
 
 Linha de carregadores AC modulares, incluindo:
 
-- carregador simples;
-- carregador duplo;
-- carregador quádruplo;
+- **Single**;
+- **Dual**;
+- **Quad**;
 - wallbox;
 - futuras multistations.
 
@@ -38,9 +38,11 @@ Plataforma profissional de ensaio destinada inicialmente aos carregadores VAZAO 
 
 Gama:
 
-- **Mini** — instalação e assistência técnica;
-- **PRO** — desenvolvimento, investigação e validação;
-- **Factory** — produção e testes automáticos em linha.
+- **Field** — unidade manual e leve para o técnico ensaiar equipamentos no terreno: instalação, medições rápidas, primeira triagem de avarias e comissionamento. Âmbito multimarca;
+- **Service** — unidade portátil robusta para o técnico fazer instalação e validar equipamentos em avaria, da VAZAO e de outros fornecedores: diagnóstico profundo multimarca e orientação de reparação;
+- **Factory** — bancada/plataforma industrial para construir, calibrar, validar e produzir os carregadores desenhados pela VAZAO. Dedicada exclusivamente a produtos VAZAO.
+
+> Taxonomia fechada em 2026-12-13: carregadores **Single / Dual / Quad**; stations **Field / Service / Factory**. Os nomes antigos Mini/PRO estão substituídos e não devem ser usados; Mini não é automaticamente Field e PRO não é automaticamente Service, nem o antigo PRO absorve a Factory.
 
 ## 4. TestStation — primeira geração
 
@@ -247,7 +249,7 @@ Próximo documento oficial:
 ## 14. Regras de projeto
 
 - Desenvolver uma plataforma comum e não três produtos independentes.
-- Manter Mini, PRO e Factory como variantes da mesma plataforma.
+- Manter Field, Service e Factory como variantes da mesma plataforma.
 - Projetar a TestStation em conjunto com os carregadores VAZAO.
 - Preparar a arquitetura para futura expansão DC/CCS sem contaminar o MVP AC.
 - Não colocar funções críticas de segurança exclusivamente no computador principal.
@@ -259,7 +261,7 @@ Próximo documento oficial:
 
 1. Consolidar a documentação existente dos carregadores VAZAO.
 2. Criar `docs/01-requirements/TS-V1-M0-01-Product-Definition.md`.
-3. Criar matriz Mini/PRO/Factory.
+3. Criar matriz Field/Service/Factory.
 4. Definir requisitos funcionais e não funcionais.
 5. Definir arquitetura elétrica e de segurança.
 6. Definir interfaces entre hardware, firmware e software.
