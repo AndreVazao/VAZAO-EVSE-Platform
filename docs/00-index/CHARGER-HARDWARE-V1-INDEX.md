@@ -1,9 +1,17 @@
 # VAZÃO EVSE — Charger Hardware V1
 
 **Status:** DRAFT / ENGINEERING BASELINE  
-**Active work branch:** `work/charger-hardware-m1-52-variant-output-cell-acceptance-matrix`
+**Active work branch:** `work/charger-hardware-m1-51-52-owner-envelope-reconciliation`
 **Branch:** `feat/charger-hardware-v1`  
-**Scope:** AC EVSE modular, starting with single-output 22 kW Type 2 and designed for reuse in dual/quad/wallbox variants.
+**Scope:** Modular AC EVSE charger family Single / Dual / Quad. The historical single-output 22 kW / 400 V three-phase reference is retained as an OPEN conflict against the owner-specified Single 7.4 kW single-phase envelope recorded in M1.51/M1.52.
+
+## Repository branch/mainline reconciliation — 2026-12-14
+
+- Mainline at the audit point is `08e83e78c4485f3e34f46674f1d0665fda1d00e6`. The charger index and M1.1–M1.38 material are in main.
+- M1.39–M1.53 work branches are present on GitHub, including the M1.51 and M1.52 branches. Their documents are not yet integrated into main. Therefore they must not be described as absent from the repository; the accurate distinction is **branch-present / mainline-not-integrated**.
+- This review branch is based on the existing M1.52 work branch and preserves the M1.39–M1.52 dependency chain. It does not renumber M1.51/M1.52 or invent missing milestones.
+- Charger naming is **Single / Dual / Quad**. “Simple” is not a charger-family name.
+- Product envelopes in M1.51/M1.52 are owner-specified only. No electrical implementation, testing or real-operation verification is claimed.
 
 ## Purpose
 
