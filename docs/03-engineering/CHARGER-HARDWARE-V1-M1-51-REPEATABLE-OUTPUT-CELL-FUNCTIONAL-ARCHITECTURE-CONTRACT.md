@@ -15,6 +15,22 @@ This is a logical boundary. It does not prescribe a separate enclosure, PCB, con
 
 M1.51 is not a safety case, detailed design, wiring instruction, certification assessment or release authorization. No hardware candidate is selected and no test is claimed.
 
+## Owner-specified charger-family envelope — SPECIFIED ONLY (2026-12-14)
+
+The following product envelope is supplied by the project owner and is recorded as a product requirement only. It is not an electrical rating approval, implementation, test result or real-operation verification.
+
+| Charger | Owner-specified output envelope | Phase / voltage stated by owner | Logical Output Cells | State |
+|---|---|---|---:|---|
+| Single | 7.4 kW | Single-phase | 1 | SPECIFIED ONLY |
+| Dual | 2 × 22 kW | Phase / voltage not independently frozen in this statement | 2 | SPECIFIED ONLY; confirmation OPEN |
+| Quad | 4 × 22 kW | Three-phase, 400 V AC | 4 | SPECIFIED ONLY |
+
+The common product concept is a common base board / base control assembly plus modular power assemblies. This describes the product architecture only. It does not define the base-board partition, power-module count, conversion topology, bus, connectors, ratings, isolation, protection or physical implementation.
+
+The 22 kW three-phase / 400 V reference in earlier repository material (including M1.1/M1.2 and M1.23) is retained as historical engineering context. It conflicts with the newly owner-specified Single 7.4 kW single-phase envelope. The owner must decide whether the older Single reference is superseded or retained as a separate SKU. For Dual, the M1.23 400 V three-phase 22 kW-class reference is not promoted to a confirmed product requirement without explicit confirmation.
+
+No current, conductor section, protective-device rating, supply capacity, simultaneity guarantee or installation topology is inferred from nominal power. All product values remain NOT IMPLEMENTED, NOT TESTED and NOT VERIFIED IN REAL OPERATION.
+
 ## 2. Functional boundary and ownership
 
 Each Output Cell shall own, or have an explicitly evidenced interface to, the following functions:
