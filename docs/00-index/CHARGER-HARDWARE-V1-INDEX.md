@@ -7,7 +7,7 @@
 
 ## Repository branch/mainline reconciliation — 2026-12-14
 
-- Mainline at the audit point is `08e83e78c4485f3e34f46674f1d0665fda1d00e6`. The charger index and M1.1–M1.38 material are in main.
+- Initial mainline baseline for this reconciliation was `08e83e78c4485f3e34f46674f1d0665fda1d00e6`. During the work, main advanced to `34d9725d1b83115ac3420ff58e3ba742644997d0`; this branch remains based on the M1.52 work history and is seven commits behind the current mainline pending PR integration checks.
 - M1.39–M1.53 work branches are present on GitHub, including the M1.51 and M1.52 branches. Their documents are not yet integrated into main. Therefore they must not be described as absent from the repository; the accurate distinction is **branch-present / mainline-not-integrated**.
 - This review branch is based on the existing M1.52 work branch and preserves the M1.39–M1.52 dependency chain. It does not renumber M1.51/M1.52 or invent missing milestones.
 - Charger naming is **Single / Dual / Quad**. “Simple” is not a charger-family name.
