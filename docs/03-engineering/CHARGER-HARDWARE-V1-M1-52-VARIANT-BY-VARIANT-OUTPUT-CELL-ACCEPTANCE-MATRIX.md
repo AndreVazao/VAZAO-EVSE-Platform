@@ -20,6 +20,22 @@ The matrix reconciles:
 
 This is a proposed acceptance contract. Requirement aliases are traceability references, not approved changes to the controlled requirements baseline. A row marked mandatory expresses the intended functional obligation; implementation and approval remain subject to product and engineering review.
 
+## Owner-specified charger-family envelope — SPECIFIED ONLY (2026-12-14)
+
+This section captures the product-owner specification for the three charger families. It does not approve electrical design or implementation.
+
+| Charger family | Output envelope | Phase / voltage | Output Cells | Acceptance state |
+|---|---|---|---:|---|
+| Single | 7.4 kW | Single-phase | 1 | SPECIFIED ONLY |
+| Dual | 2 × 22 kW | OPEN pending explicit confirmation; M1.23 has a 400 V three-phase 22 kW-class reference | 2 | SPECIFIED ONLY |
+| Quad | 4 × 22 kW | Three-phase, 400 V AC | 4 | SPECIFIED ONLY |
+
+Common architecture: common base board / base control assembly plus modular power assemblies, composed with one, two or four logical Output Cells. Power-module count, physical topology, conversion function, electrical interfaces and ratings remain OPEN.
+
+**Historical conflict:** M1.1/M1.2 and M1.23 describe a single-output 22 kW / 400 V three-phase reference. That is not silently reconciled with the owner-specified Single 7.4 kW single-phase envelope. The owner must decide whether the historical 22 kW Single reference is superseded or retained as a separate SKU. M1.23's Dual 400 V three-phase reference is context only until confirmed for Dual.
+
+No current, feeder rating, protective-device value, conductor section, installation capacity or simultaneous-operation guarantee is inferred. All envelopes are SPECIFIED ONLY: not implemented, not tested and not verified in real operation.
+
 ## 2. Status and evidence vocabulary
 
 ### 2.1 Acceptance disposition
