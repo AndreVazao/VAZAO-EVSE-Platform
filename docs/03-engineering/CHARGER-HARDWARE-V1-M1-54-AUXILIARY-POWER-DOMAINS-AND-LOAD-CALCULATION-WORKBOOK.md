@@ -116,9 +116,9 @@ A row without exact identity and source remains OPEN and cannot be used to calcu
 
 For a single rail (r) and operating mode (m):
 
-[
-I_{r,m}^{steady}=sum_{i=1}^{N} n_i,I_{i,r,m}
-]
+\[
+I_{r,m}^{\mathrm{steady}}=\sum_{i=1}^{N} n_i\,I_{i,r,m}
+\]
 
 Where:
 - (n_i) is the evidenced number of physical instances of load (i) in the exact configuration;
@@ -131,15 +131,15 @@ Do not sum currents from different voltage rails. Do not mix an AC input current
 
 For a DC load at its named input:
 
-[
-P_{DC}=V_{DC}	imes I_{DC}
-]
+\[
+P_{\mathrm{DC}}=V_{\mathrm{DC}}\times I_{\mathrm{DC}}
+\]
 
 Where a documented converter supplies a downstream load, its upstream input demand may be calculated only from an evidenced efficiency at the relevant input voltage, output load and temperature:
 
-[
-P_{in}=rac{P_{out}}{eta}
-]
+\[
+P_{\mathrm{in}}=\frac{P_{\mathrm{out}}}{\eta}
+\]
 
 If the source is AC, power factor and the applicable waveform/phase relationship must be included using the actual converter documentation and electrical model. Do not assume unity power factor or a generic efficiency. Converter idle consumption and startup behavior are separate loads.
 
@@ -147,9 +147,9 @@ If the source is AC, power factor and the applicable waveform/phase relationship
 
 Peak demand is a time-dependent problem, not an automatic sum of catalog peak values:
 
-[
-I_{r}^{peak}(t)=sum_{i=1}^{N} n_i,I_{i,r}(t)
-]
+\[
+I_{r}^{\mathrm{peak}}(t)=\sum_{i=1}^{N} n_i\,I_{i,r}(t)
+\]
 
 The credible maximum is evaluated over the documented operating sequence and supported simultaneity constraints. Record waveform/profile, duration, repetition, phase relationship where applicable and source transient response.
 
