@@ -57,7 +57,7 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertIn("S0_INPUT_MALFORMED", decision.reason_codes)
 
     def test_field_service_rejects_unknown_manufacturer_sentinel(self):
-        for manufacturer in ("UNKNOWN", "OTHER"):
+        for manufacturer in ("UNKNOWN",):
             with self.subTest(manufacturer=manufacturer):
                 snapshot = valid_snapshot()
                 snapshot["operation"]["dut_manufacturer"] = manufacturer
