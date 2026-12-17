@@ -23,6 +23,11 @@ class LegacyConfidenceMigrationTests(unittest.TestCase):
         result = assess_legacy_confidence("old", explicit_mapping={"old": ["CONFIRMED", "SUPPORTED"]}, source_equivalence_proven=True)
         self.assertEqual((result.confidence, result.disposition), ("UNKNOWN", "QUARANTINE"))
 
+    def test_invalid_mapping_target_is_quarantined(self):
+        result = assess_legacy_confidence("old", explicit_mapping={"old": {"unexpected": "object"}}, source_equivalence_proven=True)
+        self.assertEqual((result.confidence, result.disposition), ("UNKNOWN", "QUARANTINE"))
+        self.assertEqual(result.reason_code, "S0_LEGACY_MAPPING_INVALID")
+
     def test_exact_mapping_requires_proven_equivalence_and_matches_golden_vector(self):
         result = assess_legacy_confidence("old", explicit_mapping={"old": "CONFIRMED"}, source_equivalence_proven=True)
         self.assertEqual((result.confidence, result.disposition), ("CONFIRMED", "AUTO_SAFE"))

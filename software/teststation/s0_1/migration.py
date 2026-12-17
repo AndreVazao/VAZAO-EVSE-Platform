@@ -27,7 +27,7 @@ def assess_legacy_confidence(original_value, *, explicit_mapping: Mapping | None
     target = explicit_mapping[original_value]
     if isinstance(target, (list, tuple, set)):
         return MigrationAssessment(original_value, "UNKNOWN", "QUARANTINE", "S0_LEGACY_MAPPING_AMBIGUOUS")
-    if target not in CONFIDENCE_VALUES:
+    if not isinstance(target, str) or target not in CONFIDENCE_VALUES:
         return MigrationAssessment(original_value, "UNKNOWN", "QUARANTINE", "S0_LEGACY_MAPPING_INVALID")
     if source_equivalence_proven is not True:
         return MigrationAssessment(original_value, "UNKNOWN", "REVIEW_REQUIRED", "S0_LEGACY_MAPPING_UNPROVEN")
