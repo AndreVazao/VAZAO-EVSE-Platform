@@ -114,7 +114,7 @@ def resolve_snapshot(snapshot, *, decided_at, time_quality):
     if (not isinstance(manufacturer, str) or not manufacturer.strip()
             or not isinstance(requested_manufacturer, str) or not requested_manufacturer.strip()
             or manufacturer != requested_manufacturer
-            or manufacturer.strip().upper() in {"UNKNOWN", "OTHER"}
+            or manufacturer.strip().upper() == "UNKNOWN"
             or (station.get("station_type") == "FACTORY" and manufacturer != "VAZAO")):
         reasons.append("S0_DUT_MANUFACTURER_SCOPE")
 
