@@ -56,6 +56,16 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertEqual(decision.disposition, "DENY")
         self.assertIn("S0_INPUT_MALFORMED", decision.reason_codes)
 
+    def test_field_service_rejects_unknown_manufacturer_sentinel(self):
+        for manufacturer in ("UNKNOWN", "OTHER"):
+            with self.subTest(manufacturer=manufacturer):
+                snapshot = valid_snapshot()
+                snapshot["operation"]["dut_manufacturer"] = manufacturer
+                snapshot["dut_profile"]["manufacturer"] = manufacturer
+                decision = self.resolve(snapshot)
+                self.assertEqual(decision.disposition, "DENY")
+                self.assertIn("S0_DUT_MANUFACTURER_SCOPE", decision.reason_codes)
+
     def test_float_in_snapshot_denies_without_digest_exception(self):
         snapshot = valid_snapshot()
         snapshot["readiness"]["unexpected_float"] = 0.25
@@ -111,6 +121,13 @@ class ReviewRegressionTests(unittest.TestCase):
                 decision = self.resolve(snapshot)
                 self.assertEqual(decision.disposition, "DENY")
                 self.assertIn("S0_RETENTION_UNAPPROVED", decision.reason_codes)
+
+    def test_malformed_retention_request_is_denied(self):
+        snapshot = valid_snapshot()
+        snapshot["retention"] = {"retention_requested": "yes"}
+        decision = self.resolve(snapshot)
+        self.assertEqual(decision.disposition, "DENY")
+        self.assertIn("S0_RETENTION_UNAPPROVED", decision.reason_codes)
 
     def test_s0_1_has_no_persistence_by_default(self):
         snapshot = valid_snapshot()
