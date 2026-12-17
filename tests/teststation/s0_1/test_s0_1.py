@@ -17,11 +17,11 @@ FIXTURES = ROOT / "tests/teststation/s0_1/fixtures"
 def valid_snapshot():
     return {
         "station": {"station_type": "FIELD", "station_id": "SYN-01", "revision": "R0"},
-        "operation": {"station_type": "FIELD", "operation_id": "SYN-OP", "access_mode": "ONLINE"},
+        "operation": {"station_type": "FIELD", "operation_id": "SYN-OP", "access_mode": "ONLINE", "dut_manufacturer": "VAZAO"},
         "readiness": {"state": "READY", "blockers": []},
         "authorization": {"policy_status": "OWNER_APPROVED", "decision": "ALLOW", "offline_policy_status": "OWNER_APPROVED", "role_matrix_status": "OWNER_APPROVED", "approval_separation_status": "OWNER_APPROVED"},
         "calibration": {"acceptance_status": "OWNER_APPROVED", "issuer_policy_status": "OWNER_APPROVED", "exception_policy_status": "OWNER_APPROVED", "state": "CALIBRATION_VALID"},
-        "dut_profile": {"lifecycle": "RELEASED", "release_policy_status": "OWNER_APPROVED", "dut_id": "SYN-DUT"},
+        "dut_profile": {"lifecycle": "RELEASED", "release_policy_status": "OWNER_APPROVED", "dut_id": "SYN-DUT", "manufacturer": "VAZAO"},
         "adapter_fixture": {"lifecycle": "RELEASED", "identity_match": True, "adapter_id": "SYN-ADAPTER", "revision": "R1"},
         "testpack": {"descriptor_validated": True, "operations": ["SCHEMA_VALIDATE"]},
     }
