@@ -1,9 +1,17 @@
 # VAZÃO EVSE — Charger Hardware V1
 
 **Status:** DRAFT / ENGINEERING BASELINE  
-**Active work branch:** `work/charger-hardware-m1-33-auxiliary-power-budget`
+**Active work branch:** `work/charger-hardware-m1-51-52-owner-envelope-reconciliation`
 **Branch:** `feat/charger-hardware-v1`  
-**Scope:** AC EVSE modular, starting with single-output 22 kW Type 2 and designed for reuse in dual/quad/wallbox variants.
+**Scope:** Modular AC EVSE charger family Single / Dual / Quad. The historical single-output 22 kW / 400 V three-phase reference is retained as an OPEN conflict against the owner-specified Single 7.4 kW single-phase envelope recorded in M1.51/M1.52.
+
+## Repository branch/mainline reconciliation — 2026-12-14
+
+- Initial mainline baseline for this reconciliation was `08e83e78c4485f3e34f46674f1d0665fda1d00e6`. During the work, main advanced to `34d9725d1b83115ac3420ff58e3ba742644997d0`; this branch remains based on the M1.52 work history and is seven commits behind the current mainline pending PR integration checks.
+- M1.39–M1.53 work branches are present on GitHub, including the M1.51 and M1.52 branches. Their documents are not yet integrated into main. Therefore they must not be described as absent from the repository; the accurate distinction is **branch-present / mainline-not-integrated**.
+- This review branch is based on the existing M1.52 work branch and preserves the M1.39–M1.52 dependency chain. It does not renumber M1.51/M1.52 or invent missing milestones.
+- Charger naming is **Single / Dual / Quad**. “Simple” is not a charger-family name.
+- Product envelopes in M1.51/M1.52 are owner-specified only. No electrical implementation, testing or real-operation verification is claimed.
 
 ## Purpose
 
@@ -62,6 +70,20 @@ This document set defines the first hardware baseline of the VAZÃO EVSE charger
 - [M1.37 — Manual Retrieval and Verification Log](../03-engineering/CHARGER-HARDWARE-V1-M1-37-MANUAL-RETRIEVAL-VERIFICATION-LOG.md) — official source locations and controlled intake checklist; original manual binary, custody and SHA-256 remain OPEN.
 - [M1.38 — Official Manual Source Verification](../03-engineering/CHARGER-HARDWARE-V1-M1-38-OFFICIAL-MANUAL-SOURCE-VERIFICATION.md) — exact SEC-1000 manual filename and manufacturer-published checksum identified; local binary verification and Rev 06/Version 09 discrepancy remain OPEN.
 
+- [M1.39 — Modular Auxiliary Distribution Architecture Review](../03-engineering/CHARGER-HARDWARE-V1-M1-39-MODULAR-AUXILIARY-DISTRIBUTION-ARCHITECTURE-REVIEW.md) — central, per-cell and hybrid auxiliary-domain alternatives documented; no PSU, rail or topology selected.
+- [M1.40 — Output Cell Load Allocation and Fault-Containment Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-40-OUTPUT-CELL-LOAD-ALLOCATION-AND-FAULT-CONTAINMENT-MATRIX.md) — AUX-01–AUX-16 mapped across Single/Dual/Quad/MultiStation; physical allocation remains OPEN and controller supply-range discrepancy is an explicit AP-01 hold point.
+- [M1.41 — Controller Document Evidence Closure](../03-engineering/CHARGER-HARDWARE-V1-M1-41-CONTROLLER-DOCUMENT-EVIDENCE-CLOSURE.md) — official catalog/download listing rechecked; manual binary, local SHA-256, internal revision/applicability and supply discrepancy remain OPEN; no rail selected.
+- [M1.42 — SEC-1000 Connecting Instructions Review](../03-engineering/CHARGER-HARDWARE-V1-M1-42-SEC1000-CONNECTING-INSTRUCTIONS-REVIEW.md) — dedicated SEC-1000 installation-document source identified; binary custody and AP-01 remain OPEN.
+- [M1.43 — Peripheral Interface Modularity and Fault-Domain Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-43-PERIPHERAL-INTERFACE-MODULARITY.md) — functional interface classes, module dependency rules, fault containment and reuse across charger variants; no electrical ratings or component selection.
+- [M1.44 — Variant Feature Allocation and Configuration Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-44-VARIANT-FEATURE-ALLOCATION.md) — proposed base/cell/shared/optional/site allocation for Wallbox, Single, Dual, Quad and MultiStation; approval remains open.
+- [M1.45 — Requirements Traceability and Configuration Gaps](../03-engineering/CHARGER-HARDWARE-V1-M1-45-REQUIREMENTS-TRACEABILITY-AND-CONFIGURATION-GAPS.md) — maps FR-01…FR-06 and existing NFRs to M1.44 variants; proposes review-only requirement aliases, priority gaps and verification seeds; no requirements baseline or electrical design changed.
+- [M1.46 — Configuration Identity and Module Inventory Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-46-CONFIGURATION-IDENTITY-AND-MODULE-INVENTORY-CONTRACT.md) — proposed logical identities for charger/output/module instances, configuration snapshots, firmware and module inventory, lifecycle/audit history, compatibility outcomes and verification scenarios; approval and implementation remain OPEN.
+- [M1.47 — Variant and Module Compatibility Catalogue Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-47-VARIANT-AND-MODULE-COMPATIBILITY-CATALOGUE-CONTRACT.md) — proposed catalogue schema, evidence classes, conservative compatibility outcomes, variant/output-cell scope, rule lifecycle and verification scenarios; no module compatibility approvals created.
+- [M1.48 — Prioritized Module Evidence-Closure Plan](../03-engineering/CHARGER-HARDWARE-V1-M1-48-PRIORITIZED-MODULE-EVIDENCE-CLOSURE-PLAN.md) — prioritizes controlled evidence closure for the named SEC-1000 and EM-CP-PP-ETH candidates; binary custody, revision/applicability and compatibility approval remain OPEN.
+- [M1.49 — SEC-1000 Manual Source Reconciliation](../03-engineering/CHARGER-HARDWARE-V1-M1-49-SEC1000-MANUAL-SOURCE-RECONCILIATION.md) — rechecks the live official regional listing and records the newly exposed c09 filename/digest versus the earlier Version 09 record; binary custody, local SHA-256 and revision applicability remain OPEN.
+- [M1.50 — SEC-1000 Binary Custody Attempt and Catalog Claims Register](../03-engineering/CHARGER-HARDWARE-V1-M1-50-SEC1000-BINARY-CUSTODY-AND-CATALOG-CLAIMS.md) — rechecks the official product page, records the inaccessible dynamic PDF resource links and bounds 11 catalog claims; no binaries acquired, no local checksums verified and controller approval remains OPEN.
+- [M1.51 — Repeatable Output Cell Functional Architecture Contract](../03-engineering/CHARGER-HARDWARE-V1-M1-51-REPEATABLE-OUTPUT-CELL-FUNCTIONAL-ARCHITECTURE-CONTRACT.md) — defines logical cell ownership, state and interface boundaries, shared-service rules, fault-containment obligations and verification seeds across Wallbox/Single/Dual/Quad/MultiStation; review-only, no electrical implementation or hardware selected.
+- [M1.52 — Variant-by-Variant Output Cell Acceptance Matrix](../03-engineering/CHARGER-HARDWARE-V1-M1-52-VARIANT-BY-VARIANT-OUTPUT-CELL-ACCEPTANCE-MATRIX.md) — review-only acceptance criteria and evidence matrix for Private/Managed Wallbox, Wallbox 2, Pedestal Single/Dual/Quad and MultiStation; all gates OPEN, scenarios NOT RUN, no module or hardware approval.
 ## Safety status
 
 This is an engineering/documentation baseline, **not a construction certificate or installation drawing**. Any mains-connected prototype must be reviewed and tested by a suitably qualified electrical engineer, and the production design must be validated against the applicable EU/Portuguese requirements and EVSE standards before deployment.
