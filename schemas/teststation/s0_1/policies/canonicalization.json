@@ -1,0 +1,1 @@
+{"canonicalization_id":"JCS-RFC8785-S0.1-RESTRICTED","standard":"RFC 8785","encoding":"UTF-8","digest_algorithm":"SHA-256","domain_prefix":"VAZAO-TESTSTATION-S0.1\\0{record_type}\\0","numbers":"safe integers only; floating-point values rejected","object_key_order":"UTF-16 code units","golden_vector_file":"../../../../tests/teststation/s0_1/fixtures/golden-vectors.json"}
