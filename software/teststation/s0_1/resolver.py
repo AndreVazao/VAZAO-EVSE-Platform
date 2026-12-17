@@ -114,6 +114,7 @@ def resolve_snapshot(snapshot, *, decided_at, time_quality):
     if (not isinstance(manufacturer, str) or not manufacturer.strip()
             or not isinstance(requested_manufacturer, str) or not requested_manufacturer.strip()
             or manufacturer != requested_manufacturer
+            or manufacturer.strip().upper() in {"UNKNOWN", "OTHER"}
             or (station.get("station_type") == "FACTORY" and manufacturer != "VAZAO")):
         reasons.append("S0_DUT_MANUFACTURER_SCOPE")
 
@@ -126,7 +127,7 @@ def resolve_snapshot(snapshot, *, decided_at, time_quality):
         reasons.append("S0_ADAPTER_NOT_RELEASED")
 
     retention = section("retention")
-    if retention.get("retention_requested") is True or retention.get("persistence_requested") is True:
+    if any(key in retention and retention[key] is not False for key in ("retention_requested", "persistence_requested")):
         reasons.append("S0_RETENTION_UNAPPROVED")
 
     testpack = section("testpack")
