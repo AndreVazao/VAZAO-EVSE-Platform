@@ -64,7 +64,7 @@ def reconcile_delivery_attempts(
         outcome = report.get("outcome")
         digest = report.get("report_digest")
         confidence = report.get("diagnostic_confidence")
-        if outcome not in REPORT_OUTCOMES or not isinstance(digest, str) or not digest:
+        if not isinstance(outcome, str) or outcome not in REPORT_OUTCOMES or not isinstance(digest, str) or not digest:
             issues.append(DeliveryIssue("S0_DELIVERY_REPORT_INVALID", path, "report outcome or digest is invalid"))
             continue
         if not isinstance(confidence, str) or not confidence:
@@ -106,7 +106,7 @@ def reconcile_delivery_attempts(
         if isinstance(attempt_number, bool) or not isinstance(attempt_number, int) or attempt_number < 1:
             issues.append(DeliveryIssue("S0_DELIVERY_ATTEMPT_INVALID", path + ".attempt_number", "attempt_number must be a positive integer"))
             continue
-        if status not in DELIVERY_STATUSES:
+        if not isinstance(status, str) or status not in DELIVERY_STATUSES:
             issues.append(DeliveryIssue("S0_DELIVERY_ATTEMPT_INVALID", path + ".status", "unknown delivery status"))
             continue
         if report_id in ambiguous_reports:
