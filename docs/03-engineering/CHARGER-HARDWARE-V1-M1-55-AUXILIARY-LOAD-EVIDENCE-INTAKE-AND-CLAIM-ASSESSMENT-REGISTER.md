@@ -314,4 +314,49 @@ Subsequent evidence work should prioritize AP-01/SEC-1000 custody because it aff
 - No schematic, PCB, BOM, firmware, wiring, CAD or production release.
 - No physical test, mains energisation, conformity assessment or certification claimed.
 
-**M1.55 disposition:** ready for documentary review as an evidence-intake framework only. It does not close an engineering gate or authorize procurement, construction, testing or energisation.
+
+## 13. Official manufacturer product-page leads — NOT SELECTIONS
+
+During the M1.55 evidence pass, official Phoenix Contact product-page content was inspected for three items that the SEC-1000 product page lists among compatible products. These are source leads only. The listing relationship does not establish suitability for a VAZÃO charger, an approved configuration, a required quantity, a safe architecture or an auxiliary power budget.
+
+The consulted pages are public catalog pages/snapshots, not controlled binary datasheets. Their claims are E1 / SOURCE-LOCATED unless a separate controlled document is acquired and assessed. No local binary, publisher digest comparison or independent technical review is recorded here.
+
+| Lead ID | Manufacturer item | M1.54 routing | Manufacturer-page observations | Evidence boundary |
+|---|---|---|---|---|
+| M155-L01 | Phoenix Contact EV-RCM-6DC-WAT, item 1309697 | AUX-05 | Official page describes a one-channel AC/DC residual-current monitoring module for one charging point; lists 10.8–13.2 V DC supply range and minimum nominal consumption of 60 mW | Minimum consumption only; no maximum/complete profile established. No protection suitability or approval inferred. |
+| M155-L02 | Phoenix Contact ISKRA WM3M4C energy meter, item 1429603 | AUX-06 | Official page snapshot lists supply from the measuring circuit | No separate auxiliary-rail consumption established by this claim. Measurement purpose, per-output attribution, certification scope and market applicability remain OPEN. |
+| M155-L03 | Phoenix Contact STEP3-PS/1AC/12DC/2.5/PT, item 1170953 | M1.54 source candidate / auxiliary-source evidence only | Official page lists 12 V DC output, 2.5 A nominal output current, 30 W nominal output power; AC inrush is listed as typically 35 A at 25 °C | This is a manufacturer catalog claim, not a VAZÃO selection or sizing result. Input conditions, transient envelope, mounting, temperature derating, protection and complete system compatibility require controlled review. No PSU selected. |
+
+### 13.1 Source locations and claim limits
+
+- M155-L01: https://www.phoenixcontact.com/en-us/products/residual-current-monitoring-module-ev-rcm-6dc-wat-1309697
+  - Product-page content lists the 10.8–13.2 V DC nominal supply range and minimum nominal consumption 60 mW. It does not provide a maximum consumption profile in the inspected page content.
+  - The page identifies IEC 62955 in its standards field; this is a catalog statement, not a VAZÃO conformity assessment or approval.
+- M155-L02: https://www.phoenixcontact.com/en-pc/products/measuring-instrument-iskra-wm3m4c-energymeter-1429603
+  - The inspected manufacturer catalog snapshot lists supply from the measuring circuit. Do not invent a separate DC auxiliary load from this statement.
+  - Catalog accuracy-class and current-range claims are not treated as approval for billing, Portuguese legal metrology or a VAZÃO output-cell measurement architecture.
+- M155-L03: https://www.phoenixcontact.com/pt-pt/produtos/power-supply-step3-ps1ac12dc25pt-1170953
+  - The inspected product page lists 12 V DC / 2.5 A, 30 W, typical 35 A AC inrush at 25 °C, and temperature derating above 50 °C. These are separate catalog claims with their own conditions.
+  - The source page's "compatible products" relationship is not an engineering selection. The published data does not establish suitability for the actual VAZÃO configuration, required load profile, fault containment, protection coordination or installation.
+  - Do not compare the nominal 2.5 A output directly with the SEC-1000 2 A standalone catalog claim to conclude adequacy. External loads, operating profiles, transient response and system-level architecture remain unresolved.
+
+### 13.2 Follow-up evidence required
+
+| Lead | Required next evidence | State |
+|---|---|---|
+| M155-L01 | Exact controlled datasheet/installation instructions; maximum consumption, output/interface behavior, revision and compatibility conditions | OPEN |
+| M155-L02 | Exact controlled meter datasheet, wiring/communications documents, intended-use and legal scope; confirm whether measuring-circuit supply is the only supply in the exact variant | OPEN |
+| M155-L03 | Exact controlled datasheet and installation instructions; full input/output operating envelope, derating, transient response, protection and applicable conditions | OPEN |
+
+No item above is selected, approved, purchased, wired, tested or energized. M1.54 remains unpopulated and AP-01 remains OPEN.
+
+
+## 14. Current disposition — addendum
+
+- M155-L01…M155-L03 are official manufacturer product-page leads only; no controlled binaries or local hashes were added.
+- RCM maximum consumption remains unknown; the 60 mW statement is a minimum, not a complete budget input.
+- The energy meter's catalog supply statement does not establish a separate auxiliary-rail load or billing suitability.
+- The STEP3 power-supply claims do not establish VAZÃO suitability and do not select a PSU.
+- No new M1.54 calculation input was accepted; AP-01 and all workbook gates remain OPEN.
+
+**M1.55 disposition:** ready for documentary review as an evidence-intake framework with bounded manufacturer-page leads only. It does not close an engineering gate or authorize procurement, construction, testing or energisation.
