@@ -128,6 +128,15 @@ class ReportDeliveryTests(unittest.TestCase):
         result = self.reconcile(attempts=[attempt(number=True)])
         self.assertIn("S0_DELIVERY_ATTEMPT_INVALID", [x.code for x in result.issues])
 
+    def test_malformed_report_outcome_and_delivery_status_are_rejected_without_exception(self):
+        bad_report = report()
+        bad_report["outcome"] = []
+        bad_attempt = attempt()
+        bad_attempt["status"] = []
+        result = self.reconcile([bad_report], [bad_attempt])
+        self.assertIn("S0_DELIVERY_REPORT_INVALID", [x.code for x in result.issues])
+        self.assertIn("S0_DELIVERY_ATTEMPT_INVALID", [x.code for x in result.issues])
+
     def test_inputs_are_not_mutated(self):
         reports = [report()]
         attempts = [attempt()]
