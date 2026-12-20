@@ -1,8 +1,8 @@
-"Pure synthetic reconciliation for immutable reports and delivery attempts.
+"""Pure synthetic reconciliation for immutable reports and delivery attempts.
 
 This module validates record relationships only. It does not persist records,
 communicate with a printer, schedule retries, or infer physical print success.
-"
+"""
 
 from copy import deepcopy
 from dataclasses import dataclass
