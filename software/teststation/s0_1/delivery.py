@@ -11,6 +11,7 @@ from typing import Any
 
 REPORT_OUTCOMES = frozenset({"PASS", "FAIL", "INDETERMINATE", "NOT_RUN", "BLOCKED"})
 DELIVERY_STATUSES = frozenset({"PRINTED", "FAILED", "UNCERTAIN", "REPRINT_REQUESTED"})
+DIAGNOSTIC_CONFIDENCE = frozenset({"CONFIRMED", "SUPPORTED", "HYPOTHESIS", "UNKNOWN"})
 
 
 @dataclass(frozen=True)
@@ -67,7 +68,7 @@ def reconcile_delivery_attempts(
         if not isinstance(outcome, str) or outcome not in REPORT_OUTCOMES or not isinstance(digest, str) or not digest:
             issues.append(DeliveryIssue("S0_DELIVERY_REPORT_INVALID", path, "report outcome or digest is invalid"))
             continue
-        if not isinstance(confidence, str) or not confidence:
+        if not isinstance(confidence, str) or confidence not in DIAGNOSTIC_CONFIDENCE:
             issues.append(DeliveryIssue("S0_DELIVERY_REPORT_INVALID", path, "diagnostic confidence is invalid"))
             continue
         previous = reports.get(report_id)
