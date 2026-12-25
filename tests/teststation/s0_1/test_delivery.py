@@ -4,14 +4,14 @@ import unittest
 from teststation.s0_1.delivery import reconcile_delivery_attempts
 
 
-def report(report_id="R-1", outcome="PASS", digest="a" * 64):
+def report(report_id="R-1", outcome="PASS", digest="a" * 64, confidence="SUPPORTED"):
     return {
         "record_type": "ReportSnapshot",
         "record_id": "record-" + report_id,
         "report_id": report_id,
         "outcome": outcome,
         "report_digest": digest,
-        "diagnostic_confidence": "SUPPORTED",
+        "diagnostic_confidence": confidence,
         "synthetic": True,
     }
 
@@ -149,3 +149,18 @@ class ReportDeliveryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DiagnosticConfidenceVocabularyTests(unittest.TestCase):
+    def test_closed_vocabulary_only(self):
+        for confidence in ("CONFIRMED", "SUPPORTED", "HYPOTHESIS", "UNKNOWN"):
+            with self.subTest(confidence=confidence):
+                result = reconcile_delivery_attempts([report(confidence=confidence)], [attempt()])
+                self.assertTrue(result.valid)
+
+    def test_legacy_and_unknown_confidence_values_are_rejected(self):
+        for confidence in ("LIKELY", "POSSIBLE", "banana", "", None):
+            with self.subTest(confidence=confidence):
+                result = reconcile_delivery_attempts([report(confidence=confidence)], [attempt()])
+                self.assertFalse(result.valid)
+                self.assertEqual(result.attempts, ())
