@@ -4,9 +4,9 @@ This module validates record relationships only. It does not persist records,
 communicate with a printer, schedule retries, or infer physical print success.
 """
 
+import re
 from copy import deepcopy
 from dataclasses import dataclass
-import re
 from typing import Any
 
 
