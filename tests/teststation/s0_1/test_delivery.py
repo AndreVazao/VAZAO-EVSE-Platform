@@ -137,6 +137,46 @@ class ReportDeliveryTests(unittest.TestCase):
         self.assertIn("S0_DELIVERY_REPORT_INVALID", [x.code for x in result.issues])
         self.assertIn("S0_DELIVERY_ATTEMPT_INVALID", [x.code for x in result.issues])
 
+    def test_report_digest_must_match_schema_sha256_format(self):
+        for digest in ("", "abc", "g" * 64, "A" * 64, "a" * 63, "a" * 65, None, 123):
+            with self.subTest(digest=digest):
+                invalid = report(digest=digest)
+                result = self.reconcile([invalid], [attempt()])
+                self.assertFalse(result.valid)
+                self.assertEqual(result.attempts, ())
+                self.assertIn("S0_DELIVERY_REPORT_INVALID", [issue.code for issue in result.issues])
+
+    def test_invalid_report_digest_rejects_otherwise_valid_delivery(self):
+        result = self.reconcile(
+            [report("R-1", digest="a" * 64), report("R-2", digest="not-a-sha256")],
+            [attempt("A-1", "D-1", "R-1"), attempt("A-2", "D-2", "R-2")],
+        )
+        self.assertFalse(result.valid)
+        self.assertEqual(result.attempts, ())
+
+    def test_attempt_number_conflict_rejects_entire_reconciliation(self):
+        result = self.reconcile(attempts=[
+            attempt("A-1", "D-1", "R-1", 1, "FAILED"),
+            attempt("A-2", "D-1", "R-1", 1, "PRINTED"),
+            attempt("A-3", "D-2", "R-1", 1, "PRINTED"),
+        ])
+        self.assertFalse(result.valid)
+        self.assertEqual(result.attempts, ())
+        self.assertIn("S0_DELIVERY_ATTEMPT_NUMBER_CONFLICT", [issue.code for issue in result.issues])
+
+    def test_cross_report_delivery_id_conflict_rejects_all_attempts(self):
+        result = self.reconcile(
+            [report("R-1"), report("R-2", digest="b" * 64)],
+            [
+                attempt("A-1", "GLOBAL-D", "R-1"),
+                attempt("A-2", "GLOBAL-D", "R-2"),
+                attempt("A-3", "INDEPENDENT-D", "R-1"),
+            ],
+        )
+        self.assertFalse(result.valid)
+        self.assertEqual(result.attempts, ())
+        self.assertIn("S0_DELIVERY_ID_AMBIGUOUS", [issue.code for issue in result.issues])
+
     def test_inputs_are_not_mutated(self):
         reports = [report()]
         attempts = [attempt()]
