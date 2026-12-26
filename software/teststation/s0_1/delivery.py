@@ -6,6 +6,7 @@ communicate with a printer, schedule retries, or infer physical print success.
 
 from copy import deepcopy
 from dataclasses import dataclass
+import re
 from typing import Any
 
 
@@ -65,8 +66,17 @@ def reconcile_delivery_attempts(
         outcome = report.get("outcome")
         digest = report.get("report_digest")
         confidence = report.get("diagnostic_confidence")
-        if not isinstance(outcome, str) or outcome not in REPORT_OUTCOMES or not isinstance(digest, str) or not digest:
-            issues.append(DeliveryIssue("S0_DELIVERY_REPORT_INVALID", path, "report outcome or digest is invalid"))
+        if (
+            not isinstance(outcome, str)
+            or outcome not in REPORT_OUTCOMES
+            or not isinstance(digest, str)
+            or re.fullmatch(r"[0-9a-f]{64}", digest) is None
+        ):
+            issues.append(DeliveryIssue(
+                "S0_DELIVERY_REPORT_INVALID",
+                path,
+                "report outcome or digest is invalid; report_digest must be 64 lowercase hexadecimal characters",
+            ))
             continue
         if not isinstance(confidence, str) or confidence not in DIAGNOSTIC_CONFIDENCE:
             issues.append(DeliveryIssue("S0_DELIVERY_REPORT_INVALID", path, "diagnostic confidence is invalid"))
@@ -151,4 +161,6 @@ def reconcile_delivery_attempts(
             # Status is preserved verbatim. UNCERTAIN is never promoted to PRINTED.
             accepted.append(deepcopy(item))
 
-    return DeliveryReconciliation(tuple(accepted), tuple(issues))
+    # Reconciliation is atomic at the public boundary: never expose a usable-looking
+    # partial subset when any report or attempt relationship is invalid.
+    return DeliveryReconciliation(tuple(accepted) if not issues else (), tuple(issues))
